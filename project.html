@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #6c63ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .board {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        gap: 5px;
+        justify-content: center;
+    }
+
+    .cell {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border: none;
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .cell:hover {
+        background: #f0f0f0;
+    }
+
+    #status {
+        margin: 15px 0;
+        font-size: 1.2rem;
+    }
+
+    button.reset {
+        padding: 10px 20px;
+        border: none;
+        background: #ff6584;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button.reset:hover {
+        background: #ff4b6e;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tic Tac Toe</h1>
+    <div id="status">Player X's Turn</div>
+
+    <div class="board">
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+    </div>
+
+    <br>
+    <button class="reset" onclick="resetGame()">Restart Game</button>
+</div>
+
+<script>
+    const cells = document.querySelectorAll(".cell");
+    const statusText = document.getElementById("status");
+
+    let currentPlayer = "X";
+    let gameActive = true;
+
+    const winningCombinations = [
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+        [0,4,8],
+        [2,4,6]
+    ];
+
+    cells.forEach(cell => {
+        cell.addEventListener("click", handleCellClick);
+    });
+
+    function handleCellClick() {
+        if (this.textContent !== "" || !gameActive) return;
+
+        this.textContent = currentPlayer;
+
+        if (checkWinner()) {
+            statusText.textContent = `Player ${currentPlayer} Wins! 🎉`;
+            gameActive = false;
+            return;
+        }
+
+        if ([...cells].every(cell => cell.textContent !== "")) {
+            statusText.textContent = "It's a Draw!";
+            gameActive = false;
+            return;
+        }
+
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        statusText.textContent = `Player ${currentPlayer}'s Turn`;
+    }
+
+    function checkWinner() {
+        return winningCombinations.some(combination => {
+            return combination.every(index => {
+                return cells[index].textContent === currentPlayer;
+            });
+        });
+    }
+
+    function resetGame() {
+        cells.forEach(cell => cell.textContent = "");
+        currentPlayer = "X";
+        gameActive = true;
+        statusText.textContent = "Player X's Turn";
+    }
+</script>
+
+</body>
+</html>
